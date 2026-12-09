@@ -41,7 +41,7 @@ export function Navigation() {
         {/* ── Left: Logo mark ── */}
         <a
           href="/"
-          aria-label="Meridian Development Group"
+          aria-label="Max"
           className="pointer-events-auto flex-shrink-0 z-10 group"
         >
           <div

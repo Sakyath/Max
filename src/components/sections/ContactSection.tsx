@@ -2,6 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { motion, useInView } from "framer-motion";
+import { SITE } from "@/lib/constants";
 
 const INTERESTS = ["Beachfront Residences", "Clifftop Villas", "Urban Coastal", "Bespoke Commission", "Investment Inquiry"];
 
@@ -26,7 +27,7 @@ export function ContactSection() {
         style={{ fontSize: "clamp(8rem, 18vw, 22rem)", opacity: 0.04, lineHeight: 1 }}
         aria-hidden
       >
-        MDG
+        MAX
       </span>
 
       <div className="max-w-screen-xl mx-auto grid md:grid-cols-2 gap-16 md:gap-28">
@@ -51,7 +52,7 @@ export function ContactSection() {
             transition={{ duration: 0.85, delay: 0.1 }}
           >
             Begin your<br />
-            <em style={{ color: "#c9a96e", opacity: 0.85 }}>Meridian</em><br />
+            <em style={{ color: "#c9a96e", opacity: 0.85 }}>Max</em><br />
             journey.
           </motion.h2>
 
@@ -69,8 +70,8 @@ export function ContactSection() {
           >
             {[
               { label: "Address", value: "12 Coastal Drive, Suite 800\nMalibu, CA 90265" },
-              { label: "Phone",   value: "+1 (310) 555-0198" },
-              { label: "Email",   value: "inquiries@meridiandev.com" },
+              { label: "Phone",   value: SITE.phone },
+              { label: "Email",   value: SITE.email },
             ].map((d) => (
               <div key={d.label} className="border-t border-white/[0.14] py-5">
                 <p

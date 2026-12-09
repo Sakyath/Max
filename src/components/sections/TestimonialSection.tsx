@@ -108,7 +108,7 @@ export function TestimonialSection({ prevReady, onReady }: Props) {
           className="font-serif text-white max-w-4xl"
           style={{ fontSize: "clamp(1.5rem, 3vw, 3rem)", lineHeight: 1.35 }}
         >
-          "Meridian didn't build us a house.{" "}
+          "Max didn't build us a house.{" "}
           <em className="text-white/60">
             They gave us a place the family will fight over for generations.
           </em>"
