@@ -17,7 +17,7 @@ export function ProcessSection() {
   const inView = useInView(ref, { once: true, margin: "-10%" });
 
   return (
-    <section ref={ref} className="relative bg-black py-28 md:py-40 px-8 md:px-14 overflow-hidden">
+    <section id="services" ref={ref} className="relative bg-black py-24 sm:py-28 md:py-40 px-5 sm:px-8 md:px-14 overflow-hidden">
       <div className="max-w-screen-xl mx-auto">
 
         {/* ── Header ──────────────────────────────────────────────────── */}
@@ -49,7 +49,7 @@ export function ProcessSection() {
           {STEPS.map((s, i) => (
             <motion.div
               key={s.num}
-              className="border-b border-r border-white/[0.14] p-8 md:p-10 group hover:bg-white/[0.04] transition-colors duration-300"
+              className="border-b border-r border-white/[0.14] p-6 sm:p-8 md:p-10 group hover:bg-white/[0.04] transition-colors duration-300"
               initial={{ opacity: 0, y: 28 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.65, delay: 0.08 + (i % 3) * 0.1 + Math.floor(i / 3) * 0.15 }}

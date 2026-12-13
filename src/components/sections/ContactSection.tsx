@@ -19,7 +19,7 @@ export function ContactSection() {
   };
 
   return (
-    <section ref={ref} className="relative bg-black py-28 md:py-40 px-8 md:px-14 overflow-hidden">
+    <section id="contact" ref={ref} className="relative bg-black py-24 sm:py-28 md:py-40 px-5 sm:px-8 md:px-14 overflow-hidden">
 
       {/* Background watermark */}
       <span
@@ -30,7 +30,7 @@ export function ContactSection() {
         MAX
       </span>
 
-      <div className="max-w-screen-xl mx-auto grid md:grid-cols-2 gap-16 md:gap-28">
+      <div className="max-w-screen-xl mx-auto grid md:grid-cols-2 gap-12 md:gap-28">
 
         {/* ── Left ─────────────────────────────────────────────────────── */}
         <div>
@@ -102,7 +102,7 @@ export function ContactSection() {
             <form onSubmit={handleSubmit} className="flex flex-col gap-7" suppressHydrationWarning>
 
               {/* Name + Email */}
-              <div className="grid grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 {[
                   { name: "name",  label: "Full Name",     type: "text" },
                   { name: "email", label: "Email Address", type: "email" },

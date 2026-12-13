@@ -17,11 +17,11 @@ export function ProjectsSection() {
   const [hovered, setHovered] = useState<number | null>(null);
 
   return (
-    <section ref={ref} className="relative bg-black py-28 md:py-40 px-8 md:px-14">
+    <section id="portfolio" ref={ref} className="relative bg-black py-24 sm:py-28 md:py-40 px-5 sm:px-8 md:px-14">
       <div className="max-w-screen-xl mx-auto">
 
         {/* Header */}
-        <div className="flex items-end justify-between mb-16 md:mb-20">
+        <div className="flex items-end justify-between gap-4 mb-10 sm:mb-16 md:mb-20">
           <div>
             <motion.div
               className="flex items-center gap-3 mb-7"
@@ -42,7 +42,7 @@ export function ProjectsSection() {
           </div>
           <motion.a
             href="#"
-            className="hidden md:flex items-center gap-2 font-sans text-[12px] text-white/65 hover:text-white transition-colors"
+            className="flex shrink-0 items-center gap-1 sm:gap-2 font-sans text-[10px] sm:text-[12px] text-white/65 hover:text-white transition-colors"
             style={{ letterSpacing: "0.08em" }}
             initial={{ opacity: 0 }} animate={inView ? { opacity: 1 } : {}}
             transition={{ delay: 0.3 }}
@@ -74,7 +74,7 @@ export function ProjectsSection() {
                 onMouseEnter={() => setHovered(p.id)}
                 onMouseLeave={() => setHovered(null)}
               >
-                <div className={`p-8 ${isFeatured ? "md:p-12" : "md:p-9"} h-full flex flex-col`}>
+                <div className={`p-5 sm:p-8 ${isFeatured ? "md:p-12" : "md:p-9"} h-full flex flex-col`}>
 
                   {/* Top row — number + arrow */}
                   <div className="flex items-start justify-between">

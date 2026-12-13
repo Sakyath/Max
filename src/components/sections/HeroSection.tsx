@@ -37,14 +37,12 @@ export function HeroSection({ onReady }: HeroProps) {
 
   const [preloaderDone, setPreloaderDone] = useState(false);
   const [activeTag,     setActiveTag]     = useState(0);
-  const [isMobile,      setIsMobile]      = useState(false);
   const [isReduced,     setIsReduced]     = useState(false);
 
   const { loadProgress, isLoaded, drawFrame } = useImageSequence(canvasRef, FRAME_COUNT);
 
   // ── env ───────────────────────────────────────────────────────────────────
   useEffect(() => {
-    setIsMobile(window.innerWidth < 768);
     setIsReduced(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }, []);
 
@@ -65,7 +63,7 @@ export function HeroSection({ onReady }: HeroProps) {
 
   // ── ScrollTrigger ─────────────────────────────────────────────────────────
   useEffect(() => {
-    if (!preloaderDone || isReduced || isMobile) return;
+    if (!preloaderDone || isReduced) return;
     const container = containerRef.current;
     if (!container) return;
 
@@ -103,7 +101,7 @@ export function HeroSection({ onReady }: HeroProps) {
     onReady?.();
 
     return () => ctx.revert();
-  }, [preloaderDone, isReduced, isMobile, drawFrame, onReady]);
+  }, [preloaderDone, isReduced, drawFrame, onReady]);
 
   // ── entrance ──────────────────────────────────────────────────────────────
   useEffect(() => {
@@ -116,14 +114,14 @@ export function HeroSection({ onReady }: HeroProps) {
   }, [preloaderDone]);
 
   // ── mobile ────────────────────────────────────────────────────────────────
-  if (isMobile || isReduced) {
+  if (isReduced) {
     return (
-      <section className="relative w-full h-screen overflow-hidden bg-charcoal">
+      <section id="hero" className="relative w-full h-screen overflow-hidden bg-charcoal">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/frames%201/ezgif-frame-001.jpg" alt="Max" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0" style={{ background: "linear-gradient(to top,rgba(26,26,24,0.9) 0%,rgba(26,26,24,0.2) 60%,transparent 100%)" }} />
         <div className="absolute bottom-14 left-6 right-6">
-          <p className="text-white/50 font-sans text-[9px] uppercase mb-3" style={{ letterSpacing: "0.26em" }}>Est. 1998</p>
+          <p className="text-white/50 font-sans text-[9px] uppercase mb-3" style={{ letterSpacing: "0.26em" }}>Max · Est. 1998</p>
           <h1 className="font-serif text-white text-5xl leading-tight">Where life is built<br /><em>to be lived in.</em></h1>
         </div>
       </section>
@@ -143,7 +141,7 @@ export function HeroSection({ onReady }: HeroProps) {
         ref={containerRef}
         id="hero"
         className="relative w-full overflow-hidden bg-charcoal"
-        style={{ height: "100vh" }}
+        style={{ height: "100svh" }}
       >
         {/* Canvas */}
         <canvas
@@ -166,7 +164,7 @@ export function HeroSection({ onReady }: HeroProps) {
         {/* TOP-LEFT small descriptor                                         */}
         {/* ────────────────────────────────────────────────────────────────── */}
         <div
-          className="hu absolute top-20 left-8 md:left-14 pointer-events-none"
+          className="hu absolute top-20 left-5 sm:left-8 md:left-14 pointer-events-none"
           style={{ opacity: 0 }}
         >
           <p className="font-sans text-white/45 text-[10px] leading-relaxed max-w-[140px]" style={{ letterSpacing: "0.03em" }}>
@@ -178,7 +176,7 @@ export function HeroSection({ onReady }: HeroProps) {
         {/* TOP-RIGHT descriptor                                               */}
         {/* ────────────────────────────────────────────────────────────────── */}
         <div
-          className="hu absolute top-20 right-8 md:right-14 text-right pointer-events-none"
+          className="hu absolute top-20 right-5 sm:right-8 md:right-14 text-right pointer-events-none"
           style={{ opacity: 0 }}
         >
           <p className="font-sans text-white/45 text-[10px] leading-relaxed max-w-[130px]" style={{ letterSpacing: "0.03em" }}>
@@ -191,7 +189,7 @@ export function HeroSection({ onReady }: HeroProps) {
         {/* RIGHT: Floating glass stat cards                                  */}
         {/* ────────────────────────────────────────────────────────────────── */}
         <div
-          className="hu absolute right-8 md:right-14 flex flex-col gap-3 pointer-events-none"
+          className="hu absolute right-5 sm:right-8 md:right-14 flex flex-col gap-2 sm:gap-3 pointer-events-none"
           style={{ opacity: 0, bottom: "calc(50% - 80px)" }}
         >
           {STATS.map((s, i) => (
@@ -200,9 +198,9 @@ export function HeroSection({ onReady }: HeroProps) {
               initial={{ opacity: 0, x: 24 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.3 + i * 0.12, duration: 0.7, ease: "easeOut" }}
-              className="glass-light rounded-2xl px-5 py-4 min-w-[140px]"
+              className="glass-light rounded-2xl px-3 py-3 sm:px-5 sm:py-4 min-w-[120px] sm:min-w-[140px]"
             >
-              <p className="font-serif text-white text-[2rem] font-semibold leading-none">{s.value}</p>
+              <p className="font-serif text-white text-[1.7rem] sm:text-[2rem] font-semibold leading-none">{s.value}</p>
               <div className="mt-2.5 h-px w-8" style={{ background: "rgba(255,255,255,0.20)" }} />
               <p className="font-sans text-white/55 text-[10px] mt-2 leading-snug whitespace-pre-line" style={{ letterSpacing: "0.05em" }}>
                 {s.label}
@@ -215,7 +213,7 @@ export function HeroSection({ onReady }: HeroProps) {
         {/* BOTTOM-LEFT: scroll-synced tagline                                */}
         {/* ────────────────────────────────────────────────────────────────── */}
         <div
-          className="hu absolute bottom-24 md:bottom-28 left-8 md:left-14 pointer-events-none"
+          className="hu absolute bottom-32 sm:bottom-24 md:bottom-28 left-5 sm:left-8 md:left-14 max-w-[65vw] sm:max-w-none pointer-events-none"
           style={{ opacity: 0 }}
         >
           <AnimatePresence mode="wait">
@@ -248,7 +246,7 @@ export function HeroSection({ onReady }: HeroProps) {
         {/* BOTTOM-CENTER: oval CTA button                                    */}
         {/* ────────────────────────────────────────────────────────────────── */}
         <div
-          className="hu absolute bottom-16 left-1/2 -translate-x-1/2 pointer-events-auto"
+          className="hu absolute bottom-14 sm:bottom-16 left-1/2 -translate-x-1/2 pointer-events-auto"
           style={{ opacity: 0 }}
         >
           <motion.a
@@ -277,7 +275,7 @@ export function HeroSection({ onReady }: HeroProps) {
         {/* BOTTOM-RIGHT: live frame counter                                  */}
         {/* ────────────────────────────────────────────────────────────────── */}
         <div
-          className="hu absolute bottom-16 right-8 md:right-14 flex items-baseline gap-1 pointer-events-none"
+          className="hu absolute bottom-14 sm:bottom-16 right-5 sm:right-8 md:right-14 flex items-baseline gap-1 pointer-events-none"
           style={{ opacity: 0 }}
         >
           <span

@@ -14,7 +14,7 @@ export function AboutSection() {
   const inView = useInView(ref, { once: true, margin: "-15%" });
 
   return (
-    <section ref={ref} className="relative bg-black overflow-hidden py-32 md:py-44 px-8 md:px-14">
+    <section id="about" ref={ref} className="relative bg-black overflow-hidden py-24 sm:py-32 md:py-44 px-5 sm:px-8 md:px-14">
 
       {/* Background watermark */}
       <span
@@ -25,7 +25,7 @@ export function AboutSection() {
         1998
       </span>
 
-      <div className="max-w-screen-xl mx-auto grid md:grid-cols-2 gap-16 md:gap-24 items-start">
+      <div className="max-w-screen-xl mx-auto grid md:grid-cols-2 gap-12 md:gap-24 items-start">
 
         {/* ── Left column ───────────────────────────────────────────── */}
         <div>

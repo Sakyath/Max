@@ -70,7 +70,7 @@ export function TestimonialSection({ prevReady, onReady }: Props) {
     <div
       ref={containerRef}
       className="relative w-full overflow-hidden bg-charcoal"
-      style={{ height: "100vh" }}
+      style={{ height: "100svh" }}
     >
       <canvas
         ref={canvasRef}

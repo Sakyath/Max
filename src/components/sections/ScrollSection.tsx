@@ -104,7 +104,7 @@ export function ScrollSection({ prevReady }: Props) {
     <div
       ref={containerRef}
       className="relative w-full overflow-hidden bg-charcoal"
-      style={{ height: "100vh" }}
+      style={{ height: "100svh" }}
     >
       <canvas ref={canvasRef} className="absolute inset-0 block w-full h-full" aria-hidden="true" />
 
@@ -117,46 +117,46 @@ export function ScrollSection({ prevReady }: Props) {
       }} />
 
       {/* section label */}
-      <div className="absolute top-20 left-8 md:left-14">
+      <div className="absolute top-20 left-5 sm:left-8 md:left-14">
         <p className="font-sans text-white/40 text-[9px] uppercase" style={{ letterSpacing: "0.28em" }}>
           Our Work
         </p>
       </div>
 
       {/* chapter counter */}
-      <div className="absolute top-20 right-8 md:right-14 text-right">
+      <div className="absolute top-20 right-5 sm:right-8 md:right-14 text-right">
         <span ref={chapNumRef} className="font-sans text-white/35 text-[11px] tabular-nums" style={{ letterSpacing: "0.18em" }}>01</span>
         <span className="font-sans text-white/15 text-[11px]"> / 03</span>
       </div>
 
       {/* animated chapter title */}
-      <div className="absolute bottom-28 md:bottom-32 left-8 md:left-14">
+      <div className="absolute bottom-32 md:bottom-32 left-5 sm:left-8 md:left-14 max-w-[58vw] sm:max-w-none">
         <p ref={chapSubRef} className="font-sans text-white/45 text-[10px] mb-3 uppercase" style={{ letterSpacing: "0.18em" }}>
           Where the story begins
         </p>
         <h2
           ref={chapTitleRef}
           className="font-serif text-white"
-          style={{ fontSize: "clamp(2.2rem, 4.5vw, 5rem)", lineHeight: 1.1 }}
+          style={{ fontSize: "clamp(1.9rem, 4.5vw, 5rem)", lineHeight: 1.1 }}
         >
           Site &amp;<br />Foundation
         </h2>
       </div>
 
       {/* glass stat cards */}
-      <div className="absolute right-8 md:right-14 flex flex-col gap-2.5" style={{ top: "50%", transform: "translateY(-50%)" }}>
+      <div className="absolute right-5 sm:right-8 md:right-14 flex flex-col gap-2 sm:gap-2.5" style={{ top: "50%", transform: "translateY(-50%)" }}>
         {[
           { n: "180",  label: "Frames of\nprogress" },
           { n: "4.2M", label: "Sq ft\ndelivered" },
         ].map((s) => (
           <motion.div
             key={s.n}
-            className="glass-light rounded-2xl px-5 py-4 min-w-[130px]"
+            className="glass-light rounded-2xl px-3 py-3 sm:px-5 sm:py-4 min-w-[112px] sm:min-w-[130px]"
             initial={{ opacity: 0, x: 20 }}
             animate={isLoaded ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.7, ease: "easeOut", delay: 0.3 }}
           >
-            <p className="font-serif text-white text-[1.9rem] font-semibold leading-none">{s.n}</p>
+            <p className="font-serif text-white text-[1.6rem] sm:text-[1.9rem] font-semibold leading-none">{s.n}</p>
             <div className="mt-2 h-px w-7" style={{ background: "rgba(255,255,255,0.18)" }} />
             <p className="font-sans text-white/50 text-[10px] mt-1.5 leading-snug whitespace-pre-line" style={{ letterSpacing: "0.05em" }}>{s.label}</p>
           </motion.div>
@@ -164,7 +164,7 @@ export function ScrollSection({ prevReady }: Props) {
       </div>
 
       {/* bottom CTA */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2">
+      <div className="absolute bottom-14 sm:bottom-10 left-1/2 -translate-x-1/2">
         <motion.a
           href="#"
           className="glass-light flex items-center gap-3 pl-6 pr-2 py-2 rounded-full font-sans font-medium text-white text-[12px]"

@@ -1,9 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import Link from "next/link";
 
-const NAV_ITEMS = ["Home", "About", "Portfolio", "Services", "Contact"];
+const NAV_ITEMS = [
+  { label: "Home", href: "#hero" },
+  { label: "About", href: "#about" },
+  { label: "Portfolio", href: "#portfolio" },
+  { label: "Services", href: "#services" },
+  { label: "Contact", href: "#contact" },
+];
 
 const SOCIALS = [
   {
@@ -30,16 +37,60 @@ const SOCIALS = [
 
 export function Navigation() {
   const [active, setActive] = useState("Home");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <nav
       className="fixed top-0 left-0 right-0 z-50 pointer-events-none"
       aria-label="Site header"
     >
-      <div className="relative flex items-center justify-between px-5 md:px-8 pt-5 md:pt-6">
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            id="mobile-navigation"
+            className="pointer-events-auto fixed inset-0 z-0 flex flex-col justify-center bg-charcoal px-8 pt-20 md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            <p className="font-sans text-gold text-[10px] uppercase mb-8" style={{ letterSpacing: "0.28em" }}>
+              Max · Navigation
+            </p>
+            <div className="flex flex-col gap-3">
+              {NAV_ITEMS.map((item, index) => (
+                <motion.a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => {
+                    setActive(item.label);
+                    setMenuOpen(false);
+                  }}
+                  className="font-serif text-white text-4xl"
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.04, duration: 0.3 }}
+                >
+                  {item.label}
+                </motion.a>
+              ))}
+            </div>
+            <a
+              href="#contact"
+              onClick={() => setMenuOpen(false)}
+              className="glass-white inline-flex items-center gap-3 self-start mt-10 pl-5 pr-2 py-2 rounded-full text-[12px] font-sans font-semibold text-charcoal"
+            >
+              Consultation
+              <span className="w-8 h-8 rounded-full flex items-center justify-center bg-charcoal text-white text-sm">↗</span>
+            </a>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <div className="relative z-10 flex items-center justify-between px-5 md:px-8 pt-5 md:pt-6">
 
         {/* ── Left: Logo mark ── */}
-        <a
+        <Link
           href="/"
           aria-label="Max"
           className="pointer-events-auto flex-shrink-0 z-10 group"
@@ -57,24 +108,25 @@ export function Navigation() {
               />
             </svg>
           </div>
-        </a>
+        </Link>
 
         {/* ── Centre: glass pill nav — truly centred ── */}
         <div
-          className="glass-dark pointer-events-auto absolute left-1/2 -translate-x-1/2 flex items-center gap-0.5 p-1.5 rounded-full"
+          className="glass-dark pointer-events-auto absolute left-1/2 -translate-x-1/2 hidden md:flex items-center gap-0.5 p-1.5 rounded-full"
         >
           {NAV_ITEMS.map((item) => (
-            <button
-              key={item}
-              onClick={() => setActive(item)}
+            <a
+              key={item.label}
+              href={item.href}
+              onClick={() => setActive(item.label)}
               className="relative px-4 py-[7px] rounded-full text-[12px] font-sans font-medium cursor-pointer transition-colors duration-200 whitespace-nowrap"
               style={{
-                color: active === item ? "#111110" : "rgba(255,255,255,0.75)",
+                color: active === item.label ? "#111110" : "rgba(255,255,255,0.75)",
                 letterSpacing: "0.025em",
               }}
             >
               {/* Sliding white active indicator */}
-              {active === item && (
+              {active === item.label && (
                 <motion.span
                   layoutId="active-nav"
                   className="absolute inset-0 rounded-full"
@@ -85,8 +137,8 @@ export function Navigation() {
                   transition={{ type: "spring", stiffness: 420, damping: 36 }}
                 />
               )}
-              <span className="relative z-10">{item}</span>
-            </button>
+              <span className="relative z-10">{item.label}</span>
+            </a>
           ))}
         </div>
 
@@ -120,8 +172,8 @@ export function Navigation() {
 
           {/* Consultation CTA */}
           <motion.a
-            href="#"
-            className="glass-white flex items-center gap-2.5 pl-5 pr-1.5 py-1.5 rounded-full text-[12px] font-sans font-semibold text-charcoal"
+            href="#contact"
+            className="glass-white hidden md:flex items-center gap-2.5 pl-5 pr-1.5 py-1.5 rounded-full text-[12px] font-sans font-semibold text-charcoal"
             style={{ letterSpacing: "0.03em" }}
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
@@ -139,6 +191,19 @@ export function Navigation() {
               ↗
             </span>
           </motion.a>
+
+          <button
+            type="button"
+            className="glass-dark pointer-events-auto flex md:hidden w-10 h-10 items-center justify-center rounded-xl text-white"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+              {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
 
         </div>
       </div>
